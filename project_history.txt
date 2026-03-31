@@ -1,0 +1,42 @@
+    1  nmcli device status
+    2  nmcli connection show
+    3  nmcli connection modify "Wired connection 1" ipv4.addresses 192.168.1.100/24 ipv4.gateway 192.168.1.1 ipv4.dns 8.8.8.8 ipv4.method manual
+    4  nmcli connection modify "Проводное подключение 1" ipv4.addresses 192.168.1.100/24 ipv4.gateway 192.168.1.1 ipv4.dns 8.8.8.8 ipv4.method manual
+    5  nmcli connection down "Проводное подключение 1"
+    6  nmcli connection up "Проводное подключение 1"
+    7  ip a
+    8  ip route
+    9  sudo reboot
+   10  ip a
+   11  hostnamectl
+   12  sudo hostnamectl set-hostname mephi-2026.domain.local
+   13  hostnamectl
+   14  sudo nano /etc/hosts
+   15  ping -c 1 mephi-2026.domain.local
+   16  hostnamectl
+   17  ip route
+   18  ping -c 4 8.8.8.8 > /tmp/network_check.txt
+   19  ping -c 4 192.168.1.1 >> /tmp/network_check.txt
+   20  cat /tmp/network_check.txt
+   21  sudo dnf makecache
+   22  sudo dnf install -y tcpdump
+   23  sudo dnf install -y libcap-ng-utils
+   24  nginx -v 
+   25  tcpdump --version
+   26  getcap --version
+   27  setcap --version
+   28  cd /tmp
+   29  sudo dnf download tcpdump
+   30  sudo rpm -ivh /tmp/tcpdump-*.rpm
+   31  rpm -q tcpdump
+   32  sudo rpm -Uvh /tmp/tcpdump-*.rpm
+   33  rpm -q tcpdump
+   34  tcpdump --version
+   35  lsblk
+   36  sudo nano /etc/nginx/conf.d/default.conf
+   37  sudo nano /etc/nginx/conf.d/mephi.conf
+   38  sudo nano /etc/nginx/nginx.conf
+   39  sudo nginx -t
+   40  sudo systemctl restart nginx
+   41  curl http://localhost
+   42  history > ~/project_history.txt
